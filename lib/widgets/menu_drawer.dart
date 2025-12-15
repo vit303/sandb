@@ -28,14 +28,14 @@ class MenuDrawer extends StatelessWidget {
             accountEmail: Text(user.email),
             currentAccountPicture: CircleAvatar(
               radius: 40,
-              backgroundColor: Colors.white,
+              backgroundColor: const Color.fromARGB(255, 253, 127, 192),
               child: Text(
                 user.username[0].toUpperCase(),
                 style: const TextStyle(fontSize: 36, color: Color(0xFF2C3E50)),
               ),
             ),
             decoration: const BoxDecoration(
-              color: Color(0xFF2C3E50),
+              color: Color.fromARGB(255, 238, 72, 177),
             ),
           ),
 
@@ -43,12 +43,12 @@ class MenuDrawer extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Chip(
-              avatar: const Icon(Icons.person, color: Colors.white, size: 18),
+              avatar: const Icon(Icons.person, color: Color.fromARGB(255, 166, 10, 127), size: 18),
               label: Text(
                 user.role.displayName,
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                style: const TextStyle(color: Color.fromARGB(255, 210, 27, 173), fontWeight: FontWeight.bold),
               ),
-              backgroundColor: Colors.blue,
+              backgroundColor: const Color.fromARGB(255, 250, 112, 183),
             ),
           ),
           const SizedBox(height: 10),
@@ -56,7 +56,7 @@ class MenuDrawer extends StatelessWidget {
           // === Справочники === (адаптировано для IT-Школы)
           if (canViewReferences)
             ExpansionTile(
-              leading: const Icon(Icons.library_books, color: Color(0xFF2C3E50)),
+              leading: const Icon(Icons.library_books, color: Color.fromARGB(255, 182, 30, 118)),
               title: const Text('Справочники', style: TextStyle(fontWeight: FontWeight.bold)),
               initiallyExpanded: false,
               children: [
@@ -83,7 +83,7 @@ class MenuDrawer extends StatelessWidget {
 
           // Настройки
           ListTile(
-            leading: const Icon(Icons.settings, color: Color(0xFF2C3E50)),
+            leading: const Icon(Icons.settings, color: Color.fromARGB(255, 129, 4, 125)),
             title: const Text('Настройки'),
             onTap: () {
               Navigator.pop(context);
@@ -96,7 +96,7 @@ class MenuDrawer extends StatelessWidget {
 
           // Смена пароля
           ListTile(
-            leading: const Icon(Icons.lock, color: Color(0xFF2C3E50)),
+            leading: const Icon(Icons.lock, color: Color.fromARGB(255, 199, 21, 187)),
             title: const Text('Смена пароля'),
             onTap: () {
               Navigator.pop(context);
@@ -111,14 +111,14 @@ class MenuDrawer extends StatelessWidget {
 
           // Руководство
           ListTile(
-            leading: const Icon(Icons.help, color: Color(0xFF2C3E50)),
+            leading: const Icon(Icons.help, color: Color.fromARGB(255, 120, 35, 173)),
             title: const Text('Руководство'),
             onTap: () => _showUserManual(context),
           ),
 
           // О программе
           ListTile(
-            leading: const Icon(Icons.info, color: Color(0xFF2C3E50)),
+            leading: const Icon(Icons.info, color: Color.fromARGB(255, 189, 26, 207)),
             title: const Text('О программе'),
             onTap: () => _showAbout(context),
           ),
@@ -148,7 +148,7 @@ class MenuDrawer extends StatelessWidget {
     IconData icon,
   ) {
     return ListTile(
-      leading: Icon(icon, color: const Color(0xFF2C3E50)),
+      leading: Icon(icon, color: const Color.fromARGB(255, 171, 27, 224)),
       title: Text(title),
       onTap: () {
         Navigator.pop(context);
@@ -173,7 +173,7 @@ class MenuDrawer extends StatelessWidget {
     IconData? icon,
   }) {
     return ListTile(
-      leading: Icon(icon ?? Icons.table_chart, color: const Color(0xFF2C3E50)),
+      leading: Icon(icon ?? Icons.table_chart, color: const Color.fromARGB(255, 190, 29, 164)),
       title: Text(title),
       onTap: () {
         Navigator.pop(context);

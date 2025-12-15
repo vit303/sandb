@@ -164,7 +164,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
               child: ElevatedButton(
                 onPressed: isLoading ? null : _executeQuery,
                 child: isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
+                    ? const CircularProgressIndicator(color: Color.fromARGB(255, 255, 180, 180))
                     : const Text('Выполнить запрос'),
               ),
             ),

@@ -85,7 +85,7 @@ class _AuthScreenState extends State<AuthScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF2C3E50), Color(0xFF3498DB)],
+            colors: [Color.fromARGB(255, 255, 126, 126), Color.fromARGB(255, 219, 52, 211)],
           ),
         ),
         child: Center(
@@ -110,7 +110,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         errorBuilder: (context, error, stackTrace) => const Icon(
                           Icons.school,
                           size: 80,
-                          color: Color(0xFF2C3E50),
+                          color: Color.fromARGB(255, 249, 109, 193),
                         ),
                       ),
                       const SizedBox(height: 20),
@@ -121,7 +121,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF2C3E50),
+                          color: Color.fromARGB(255, 191, 42, 221),
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -187,7 +187,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         child: ElevatedButton(
                           onPressed: _isLoading ? null : _login,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2C3E50),
+                            backgroundColor: const Color.fromARGB(255, 255, 63, 233),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),

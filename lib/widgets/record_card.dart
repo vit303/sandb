@@ -22,7 +22,7 @@ class RecordCard extends StatelessWidget {
     if (record['color'] is Color) {
       return record['color'] as Color;
     }
-    return Colors.blue; // fallback
+    return const Color.fromARGB(255, 249, 97, 150); // fallback
   }
 
   // Безопасное получение иконки
@@ -64,22 +64,37 @@ class RecordCard extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final color = _getCardColor();
-    final icon = _getIcon();
-    final title = record['title']?.toString() ?? 'Без названия';
-    final subtitle = record['subtitle']?.toString() ?? '';
-    final status = record['status']?.toString() ?? 'Не определён';
-    final type = record['type']?.toString() ?? '';
-    final date = record['date']?.toString() ?? '';
-    final badges = _getBadges();
+Widget build(BuildContext context) {
+  final color = _getCardColor();  // Оставляем ваш текущий цвет для иконки и акцентов
+  final icon = _getIcon();
+  final title = record['title']?.toString() ?? 'Без названия';
+  final subtitle = record['subtitle']?.toString() ?? '';
+  final status = record['status']?.toString() ?? 'Не определён';
+  final type = record['type']?.toString() ?? '';
+  final date = record['date']?.toString() ?? '';
+  final badges = _getBadges();
 
-    return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: Colors.grey[300]!, width: 1),
+  return Card(
+    elevation: 4,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+      side: BorderSide(color: Colors.pink[100]!, width: 1),  // Нежная розовая обводка
+    ),
+    child: Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            const Color.fromARGB(255, 248, 71, 130)!,    // Очень нежный розовый
+            const Color.fromARGB(255, 240, 73, 198)!,   // Чуть насыщеннее
+            const Color.fromARGB(255, 189, 2, 127),        // Переход в белый для мягкости
+          ],
+          stops: const [0.0, 0.5, 1.0],
+        ),
       ),
+      
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
@@ -155,7 +170,7 @@ class RecordCard extends StatelessWidget {
                           badge,
                           style: const TextStyle(fontSize: 11),
                         ),
-                        backgroundColor: Colors.grey[100],
+                        backgroundColor: const Color.fromARGB(255, 147, 27, 135),
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                         visualDensity: VisualDensity.compact,
                       );
@@ -171,13 +186,13 @@ class RecordCard extends StatelessWidget {
                     // Дата и тип
                     Row(
                       children: [
-                        const Icon(Icons.calendar_today, size: 14, color: Colors.grey),
+                        const Icon(Icons.calendar_today, size: 14, color: Color.fromARGB(255, 84, 39, 139)),
                         const SizedBox(width: 4),
-                        Text(date, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                        Text(date, style: const TextStyle(fontSize: 12, color: Color.fromARGB(255, 84, 39, 139))),
                         const SizedBox(width: 12),
-                        const Icon(Icons.category, size: 14, color: Colors.grey),
+                        const Icon(Icons.category, size: 14, color: Color.fromARGB(255, 84, 39, 139)),
                         const SizedBox(width: 4),
-                        Text(type, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                        Text(type, style: const TextStyle(fontSize: 12, color: Color.fromARGB(255, 84, 39, 139))),
                       ],
                     ),
 
@@ -198,7 +213,7 @@ class RecordCard extends StatelessWidget {
                           ),
                           if (onEdit != null)
                             IconButton(
-                              icon: const Icon(Icons.edit, size: 18, color: Colors.blue),
+                              icon: const Icon(Icons.edit, size: 18, color: Color.fromARGB(255, 227, 37, 164)),
                               onPressed: onEdit,
                               tooltip: 'Редактировать',
                               padding: EdgeInsets.zero,
@@ -222,6 +237,6 @@ class RecordCard extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }

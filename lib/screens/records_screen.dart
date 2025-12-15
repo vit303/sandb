@@ -241,7 +241,7 @@ class _RecordsScreenState extends State<RecordsScreen>
                     : null,
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(30)),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: const Color.fromARGB(255, 255, 110, 236),
               ),
             ),
           ),

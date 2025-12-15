@@ -57,8 +57,8 @@ class _MainScreenState extends State<MainScreen> {
                 children: [
                   CircleAvatar(
                     radius: 40,
-                    backgroundColor: Colors.blueGrey[100],
-                    child: Icon(Icons.person, size: 40, color: Colors.blueGrey[800]),
+                    backgroundColor: const Color.fromARGB(255, 239, 78, 215),
+                    child: Icon(Icons.person, size: 40, color: const Color.fromARGB(255, 247, 83, 222)),
                   ),
                   const SizedBox(width: 20),
                   Expanded(
@@ -67,7 +67,7 @@ class _MainScreenState extends State<MainScreen> {
                       children: [
                         Text(_currentUser.fullName, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                         const SizedBox(height: 5),
-                        Chip(label: Text(_currentUser.role.displayName, style: const TextStyle(color: Colors.white)), backgroundColor: Colors.blue),
+                        Chip(label: Text(_currentUser.role.displayName, style: const TextStyle(color: Colors.white)), backgroundColor: const Color.fromARGB(255, 233, 82, 196)),
                         const SizedBox(height: 10),
                         Text('Email: ${_currentUser.email}'),
                       ],
@@ -104,7 +104,7 @@ class _MainScreenState extends State<MainScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 40, color: Colors.blue),
+            Icon(icon, size: 40, color: const Color.fromARGB(255, 251, 62, 223)),
             const SizedBox(height: 10),
             Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
             Text(title, textAlign: TextAlign.center, style: const TextStyle(color: Colors.grey)),
@@ -263,9 +263,10 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: const Color.fromARGB(255, 202, 22, 154),
         title: Row(
           children: [
-            Image.asset('assets/logo_small.png', height: 30, errorBuilder: (_, __, ___) => const Icon(Icons.school, color: Colors.white)),
+            Image.asset('assets/logo_small.png', height: 30, errorBuilder: (_, __, ___) => const Icon(Icons.school, color: Color.fromARGB(255, 89, 5, 107))),
             const SizedBox(width: 10),
             const Text('IT-Школа'),
           ],
@@ -280,6 +281,9 @@ class _MainScreenState extends State<MainScreen> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: (i) => setState(() => _selectedIndex = i),
+        backgroundColor: Colors.pink[700],  // Цвет нижней панели под градиент
+      selectedItemColor: Colors.white,
+      unselectedItemColor: Colors.pink[200],
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.list), label: 'Записи'),
           BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: 'Панель'),

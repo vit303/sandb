@@ -175,7 +175,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             RepaintBoundary(
                               key: _pieRoleKey,
                               child: Container(
-                                color: Colors.white,
+                                color: const ui.Color.fromARGB(255, 194, 38, 176),
                                 child: SizedBox(
                                   height: 240,
                                   child: PieChart(
@@ -209,7 +209,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             RepaintBoundary(
                               key: _barTrackKey,
                               child: Container(
-                                color: Colors.white,
+                                color: const ui.Color.fromARGB(255, 209, 52, 146),
                                 child: SizedBox(
                                   height: 280,
                                   child: BarChart(
@@ -267,7 +267,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             RepaintBoundary(
                               key: _barCityKey,
                               child: Container(
-                                color: Colors.white,
+                                color: const ui.Color.fromARGB(255, 219, 62, 159),
                                 child: SizedBox(
                                   height: 280,
                                   child: BarChart(
@@ -323,7 +323,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             RepaintBoundary(
                               key: _pieTeacherKey,
                               child: Container(
-                                color: Colors.white,
+                                color: const ui.Color.fromARGB(255, 255, 125, 125),
                                 child: SizedBox(
                                   height: 240,
                                   child: PieChart(
